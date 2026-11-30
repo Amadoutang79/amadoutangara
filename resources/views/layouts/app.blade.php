@@ -17,10 +17,6 @@
     
     <title>@yield('title', 'Amadou Tangara - Développeur Full Stack')</title>
     
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- AOS Animation -->
@@ -964,6 +960,286 @@
             .testimonial-card { padding: 25px; }
         }
     </style>
+
+    <style>
+        html {
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(102, 126, 234, 0.08), transparent 34rem),
+                #0a0a2e;
+        }
+
+        .navbar {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 46, 0.92) !important;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+        }
+
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.3);
+        }
+
+        .hero-section,
+        .hero {
+            isolation: isolate;
+        }
+
+        .hero-section > .container,
+        .hero > .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section {
+            min-height: min(900px, 100svh);
+        }
+
+        .hero-portrait {
+            width: min(100%, 330px);
+            margin: 0 auto 1.5rem;
+            perspective: 1000px;
+        }
+
+        .hero-portrait-frame {
+            position: relative;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 46% 46% 26px 26px;
+            background: linear-gradient(145deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.4));
+            box-shadow: 0 25px 90px rgba(102, 126, 234, 0.28);
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+        }
+
+        .hero-portrait-frame::before {
+            position: absolute;
+            z-index: -1;
+            inset: -18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 48% 48% 34px 34px;
+            content: "";
+            transform: translateZ(-30px);
+        }
+
+        .hero-portrait-frame img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border: 3px solid rgba(10, 10, 46, 0.7);
+            border-radius: 46% 46% 20px 20px;
+            object-fit: cover;
+            object-position: center 24%;
+            transform: translateZ(22px);
+        }
+
+        .hero-portrait-caption {
+            margin: 1rem 0 0;
+            color: rgba(255, 255, 255, 0.66);
+            font-size: 0.88rem;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-stats .stats-grid {
+            gap: 12px;
+        }
+
+        .hero-stats .stat-item,
+        .testimonial-card,
+        .project-card,
+        .experience-card,
+        .side-info .info-card,
+        .contact-card,
+        .tech-item {
+            border-color: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card,
+        .testimonial-card,
+        .tech-item,
+        .experience-card,
+        .contact-card {
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+        }
+
+        .project-card .project-body,
+        .project-card .card-body,
+        .testimonial-card > *,
+        .tech-item > * {
+            transform: translateZ(12px);
+        }
+
+        .page-hero {
+            min-height: 0;
+            padding: 145px 0 76px !important;
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(102, 126, 234, 0.2), transparent 60%),
+                linear-gradient(145deg, #0a0a2e, #151544 55%, #0a0a2e);
+        }
+
+        .page-hero .hero-content {
+            max-width: 820px;
+        }
+
+        .page-hero h1 {
+            max-width: 800px;
+            margin: 0 auto 18px !important;
+            font-size: clamp(2.2rem, 5vw, 3.65rem) !important;
+            line-height: 1.12;
+        }
+
+        .page-hero p {
+            max-width: 620px !important;
+            margin: 0 auto !important;
+            color: rgba(255, 255, 255, 0.68) !important;
+            line-height: 1.8;
+        }
+
+        .about-page-grid {
+            align-items: center;
+        }
+
+        .about-page-portrait {
+            width: min(100%, 340px);
+            margin: 0 auto;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 46% 46% 24px 24px;
+            background: linear-gradient(145deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.35));
+            box-shadow: 0 24px 70px rgba(102, 126, 234, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+        }
+
+        .about-page-portrait img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 46% 46% 18px 18px;
+            object-fit: cover;
+            object-position: center 24%;
+        }
+
+        .about-page-copy {
+            text-align: left !important;
+        }
+
+        .about-page-copy p {
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.85;
+        }
+
+        .project-card,
+        .testimonial-card,
+        .tech-item,
+        .contact-card,
+        .experience-card,
+        .side-info .info-card {
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .project-card:hover,
+        .testimonial-card:hover,
+        .tech-item:hover,
+        .contact-card:hover,
+        .experience-card:hover,
+        .side-info .info-card:hover {
+            border-color: rgba(133, 148, 255, 0.38);
+            box-shadow: 0 22px 65px rgba(20, 17, 64, 0.45);
+        }
+
+        .contact-card .form-control {
+            border-radius: 14px;
+            min-height: 52px;
+        }
+
+        .contact-card textarea.form-control {
+            min-height: 140px;
+        }
+
+        .contact-card .form-control:focus {
+            border-color: rgba(133, 148, 255, 0.8);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.16);
+        }
+
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(10, 10, 46, 0.98));
+        }
+
+        .btn-primary-custom:focus-visible,
+        .btn-outline-custom:focus-visible,
+        .btn-nav:focus-visible,
+        .navbar .nav-link:focus-visible,
+        #backToTop:focus-visible {
+            outline: 3px solid rgba(164, 174, 255, 0.9);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 991.98px) {
+            .hero-section {
+                padding-top: 105px;
+            }
+
+            .hero-portrait {
+                width: min(72%, 280px);
+                margin-top: 1.5rem;
+            }
+
+            .about-page-copy {
+                text-align: center !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .page-hero {
+                padding: 125px 0 58px !important;
+            }
+
+            .hero-stats .stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .hero-stats .stat-item {
+                padding: 14px 8px;
+            }
+
+            .hero-stats .stat-number {
+                font-size: clamp(1.35rem, 7vw, 2rem);
+            }
+
+            .hero-stats .stat-label {
+                font-size: 0.68rem;
+                line-height: 1.35;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
     
     @stack('styles')
 </head>
@@ -975,7 +1251,7 @@
     </div>
 
     <!-- ============ BACK TO TOP ============ -->
-    <button id="backToTop" title="Retour en haut">
+    <button id="backToTop" title="Retour en haut" aria-label="Retour en haut">
         <i class="fas fa-arrow-up"></i>
     </button>
 
@@ -987,7 +1263,7 @@
             <a class="navbar-brand" href="{{ route('accueil') }}">
                 <i class="fas fa-code"></i>Amadou Tangara
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -1060,7 +1336,6 @@
     <!-- ============================================================ -->
     <!-- SCRIPTS -->
     <!-- ============================================================ -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <script>
@@ -1073,11 +1348,14 @@
         });
 
         // ============ AOS ANIMATIONS ============
-        AOS.init({
-            once: true,
-            offset: 50,
-            duration: 800,
-        });
+        if (window.AOS) {
+            window.AOS.init({
+                once: true,
+                offset: 50,
+                duration: 800,
+                disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            });
+        }
 
         // ============ NAVBAR SCROLL ============
         window.addEventListener('scroll', function() {
@@ -1106,20 +1384,6 @@
             });
         }
 
-        // ============ SMOOTH SCROLL ============
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    const navbarCollapse = document.getElementById('navbarNav');
-                    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-                        navbarCollapse.classList.remove('show');
-                    }
-                }
-            });
-        });
     </script>
     
     @stack('scripts')

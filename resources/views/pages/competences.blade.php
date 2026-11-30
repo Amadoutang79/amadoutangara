@@ -3,15 +3,13 @@
 @section('title', 'Compétences - Amadou Tangara')
 
 @section('content')
-<section class="hero" style="min-height:50vh;padding:120px 0 60px;">
+<section class="hero page-hero">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-8 mx-auto text-center hero-content">
-                <div class="badge-hero" style="display:inline-block;"><i class="fas fa-code me-2"></i>COMPÉTENCES</div>
-                <h1 style="font-size:3rem;">Mes <span class="highlight">compétences techniques</span></h1>
-                <p style="max-width:600px;margin:0 auto 30px;color:rgba(255,255,255,0.6);">
-                    Les technologies que je maîtrise pour créer des applications performantes.
-                </p>
+            <div class="col-lg-8 mx-auto text-center hero-content" data-aos="fade-up">
+                <div class="badge-hero"><i class="fas fa-code me-2"></i>COMPÉTENCES</div>
+                <h1>Mes <span class="highlight">compétences techniques</span></h1>
+                <p>Les technologies que je maîtrise pour créer des applications performantes.</p>
             </div>
         </div>
     </div>

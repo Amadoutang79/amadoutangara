@@ -3,15 +3,13 @@
 @section('title', 'Mes Projets - Amadou Tangara')
 
 @section('content')
-<section class="hero" style="min-height:50vh;padding:120px 0 60px;">
+<section class="hero page-hero">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-8 mx-auto text-center hero-content">
-                <div class="badge-hero" style="display:inline-block;"><i class="fas fa-project-diagram me-2"></i>MES PROJETS</div>
-                <h1 style="font-size:3rem;">Découvrez mes <span class="highlight">réalisations</span></h1>
-                <p style="max-width:600px;margin:0 auto 30px;color:rgba(255,255,255,0.6);">
-                    Des solutions concrètes pour des besoins réels dans l'éducation, la santé, le commerce et la gestion.
-                </p>
+            <div class="col-lg-8 mx-auto text-center hero-content" data-aos="fade-up">
+                <div class="badge-hero"><i class="fas fa-project-diagram me-2"></i>MES PROJETS</div>
+                <h1>Découvrez mes <span class="highlight">réalisations</span></h1>
+                <p>Des solutions concrètes pour des besoins réels dans l'éducation, la santé, le commerce et la gestion.</p>
             </div>
         </div>
     </div>
@@ -23,13 +21,13 @@
         <div class="row">
             <div class="col-md-10 mx-auto">
                 <div class="d-flex flex-wrap gap-2 justify-content-center">
-                    <button class="btn btn-outline-primary active" data-filter="all" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Tous</button>
-                    <button class="btn btn-outline-primary" data-filter="education" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Education</button>
-                    <button class="btn btn-outline-primary" data-filter="commerce" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Commerce</button>
-                    <button class="btn btn-outline-primary" data-filter="sante" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Santé</button>
-                    <button class="btn btn-outline-primary" data-filter="ecommerce" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">E-commerce</button>
-                    <button class="btn btn-outline-primary" data-filter="outils" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Outils</button>
-                    <button class="btn btn-outline-primary" data-filter="gestion" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Gestion</button>
+                    <button class="btn btn-outline-primary active" type="button" data-filter="all" aria-pressed="true" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Tous</button>
+                    <button class="btn btn-outline-primary" type="button" data-filter="education" aria-pressed="false" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Éducation</button>
+                    <button class="btn btn-outline-primary" type="button" data-filter="commerce" aria-pressed="false" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Commerce</button>
+                    <button class="btn btn-outline-primary" type="button" data-filter="sante" aria-pressed="false" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Santé</button>
+                    <button class="btn btn-outline-primary" type="button" data-filter="ecommerce" aria-pressed="false" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">E-commerce</button>
+                    <button class="btn btn-outline-primary" type="button" data-filter="outils" aria-pressed="false" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Outils</button>
+                    <button class="btn btn-outline-primary" type="button" data-filter="gestion" aria-pressed="false" style="border-color:rgba(102,126,234,0.3);color:#fff;border-radius:50px;padding:8px 24px;transition:all 0.3s ease;">Gestion</button>
                 </div>
             </div>
         </div>
@@ -108,26 +106,4 @@
         to { opacity: 1; transform: translateY(0); }
     }
 </style>
-@endpush
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const buttons = document.querySelectorAll('[data-filter]');
-        const projects = document.querySelectorAll('.project-item');
-
-        buttons.forEach(button => {
-            button.addEventListener('click', function() {
-                buttons.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-
-                const filter = this.dataset.filter;
-                projects.forEach(project => {
-                    const category = project.dataset.category;
-                    project.style.display = (filter === 'all' || category === filter) ? 'block' : 'none';
-                });
-            });
-        });
-    });
-</script>
 @endpush

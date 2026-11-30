@@ -29,6 +29,17 @@
                 </div>
             </div>
             <div class="col-lg-6 hero-stats text-center">
+                <div class="hero-portrait" data-aos="zoom-in" data-aos-duration="800">
+                    <div class="hero-portrait-frame">
+                        <img src="{{ asset('images/amadou.png') }}"
+                             alt="Photo d'Amadou Tangara"
+                             width="768"
+                             height="1024"
+                             fetchpriority="high"
+                             decoding="async">
+                    </div>
+                    <p class="hero-portrait-caption">Amadou Tangara · Développeur Full Stack</p>
+                </div>
                 <div class="stats-grid">
                     <div class="stat-item">
                         <div class="stat-number">4+</div>
@@ -64,7 +75,7 @@
         <div class="row align-items-center">
             <div class="col-lg-5 about-image">
                 <div class="about-img-wrapper">
-                    <img src="{{ asset('images/amadou.png') }}" alt="Amadou Tangara" class="img-fluid">
+                    <img src="{{ asset('images/amadou.png') }}" alt="Photo d'Amadou Tangara" class="img-fluid" loading="lazy" decoding="async">
                 </div>
             </div>
             <div class="col-lg-7 about-content">
@@ -305,7 +316,7 @@
             </div>
             <div class="col-lg-6 text-center">
                 <div class="contact-illustration">
-                    <img src="{{ asset('images/amadou.png') }}" alt="Amadou Tangara" class="img-fluid rounded-circle" style="width:300px;height:300px;object-fit:cover;border:4px solid #667eea;">
+                    <img src="{{ asset('images/amadou.png') }}" alt="Photo d'Amadou Tangara" class="img-fluid rounded-circle" style="width:300px;height:300px;object-fit:cover;border:4px solid #667eea;" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>

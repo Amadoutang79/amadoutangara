@@ -109,34 +109,31 @@
             @php
                 $projects = [
                     [
+                        'title' => 'Gestion de stock parfumerie',
+                        'category' => 'Gestion de stock',
+                        'desc' => 'Application de gestion commerciale : catalogue, ventes, stocks et suivi des lots.',
+                        'tech' => ['Laravel', 'PHP', 'Stock'],
+                        'icon' => 'spray-can-sparkles',
+                        'color' => '#d18bff',
+                        'github' => 'parfumerie-stock',
+                    ],
+                    [
                         'title' => 'EduConnect AI Sahel',
-                        'category' => 'Education',
-                        'desc' => 'Plateforme éducative intégrant l\'IA pour l\'apprentissage et la gestion scolaire.',
-                        'tech' => ['Laravel', 'MySQL', 'AI']
+                        'category' => 'Éducation',
+                        'desc' => 'Projet de plateforme éducative pour l’apprentissage et la gestion scolaire.',
+                        'tech' => ['Laravel', 'PHP', 'Éducation'],
+                        'icon' => 'graduation-cap',
+                        'color' => '#667eea',
+                        'github' => 'educonnect-ai-sahel',
                     ],
                     [
-                        'title' => 'POS App',
-                        'category' => 'Gestion commerciale',
-                        'desc' => 'Système de point de vente avec gestion des stocks, ventes et clients.',
-                        'tech' => ['Laravel', 'MySQL', 'Bootstrap']
-                    ],
-                    [
-                        'title' => 'Clinique Management',
-                        'category' => 'Santé',
-                        'desc' => 'Gestion de clinique : patients, rendez-vous, dossiers médicaux et facturation.',
-                        'tech' => ['Laravel', 'MySQL', 'Bootstrap']
-                    ],
-                    [
-                        'title' => 'Système Scolaire',
-                        'category' => 'Education',
-                        'desc' => 'Gestion des élèves, notes, présences et tableaux de bord pour écoles.',
-                        'tech' => ['Laravel', 'MySQL', 'Bootstrap']
-                    ],
-                    [
-                        'title' => 'SiteShop',
-                        'category' => 'E-commerce',
-                        'desc' => 'Plateforme e-commerce avec catalogue produits et gestion des commandes.',
-                        'tech' => ['Laravel', 'MySQL', 'Bootstrap']
+                        'title' => 'ISTAWAH — API REST',
+                        'category' => 'API & gestion de projets',
+                        'desc' => 'API multi-utilisateurs avec authentification, rôles, permissions et gestion de projets.',
+                        'tech' => ['Laravel', 'Sanctum', 'API REST'],
+                        'icon' => 'diagram-project',
+                        'color' => '#28a745',
+                        'github' => 'istawah',
                     ],
                 ];
             @endphp
@@ -144,8 +141,9 @@
             @foreach($projects as $project)
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="{{ $loop->index * 100 }}">
                     <div class="project-card">
-                        <div class="project-image" style="background: linear-gradient(135deg, #1a1a4e, #667eea); height:200px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.15); font-size:3rem;">
-                            <i class="fas fa-{{ $project['category'] == 'Education' ? 'graduation-cap' : ($project['category'] == 'Santé' ? 'hospital' : 'project-diagram') }}"></i>
+                        <div class="project-image portfolio-project-cover" style="--project-accent:{{ $project['color'] }};">
+                            <span class="portfolio-project-cover-icon"><i class="fas fa-{{ $project['icon'] }}"></i></span>
+                            <span class="portfolio-project-cover-label">{{ $project['tech'][0] }} · {{ $project['category'] }}</span>
                         </div>
                         <div class="project-body">
                             <span class="project-category">{{ $project['category'] }}</span>
@@ -156,8 +154,8 @@
                                     <span class="tech">{{ $tech }}</span>
                                 @endforeach
                             </div>
-                            <a href="#" class="btn-details">
-                                Voir le projet <i class="fas fa-arrow-right ms-2"></i>
+                            <a href="https://github.com/Amadoutang79/{{ $project['github'] }}" class="btn-details" target="_blank" rel="noopener noreferrer">
+                                Voir le code <i class="fas fa-arrow-right ms-2"></i>
                             </a>
                         </div>
                     </div>

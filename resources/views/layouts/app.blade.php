@@ -1083,6 +1083,48 @@
             transform: translateZ(12px);
         }
 
+        .portfolio-project-cover {
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 75% 15%, color-mix(in srgb, var(--project-accent), transparent 28%), transparent 48%),
+                linear-gradient(145deg, #111238 5%, #1b1b50 62%, color-mix(in srgb, var(--project-accent), #17173e 55%));
+        }
+
+        .portfolio-project-cover::before {
+            position: absolute;
+            z-index: -1;
+            inset: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            background: repeating-linear-gradient(135deg, transparent 0 15px, rgba(255,255,255,0.025) 15px 16px);
+            content: "";
+        }
+
+        .portfolio-project-cover-icon {
+            display: grid;
+            width: 90px;
+            height: 90px;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--project-accent), transparent 55%);
+            border-radius: 26px;
+            color: var(--project-accent);
+            background: rgba(10, 10, 46, 0.55);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25), 0 0 40px color-mix(in srgb, var(--project-accent), transparent 80%);
+            font-size: 2.5rem;
+        }
+
+        .portfolio-project-cover-label {
+            position: absolute;
+            right: 24px;
+            bottom: 20px;
+            left: 24px;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
         .page-hero {
             min-height: 0;
             padding: 145px 0 76px !important;
